@@ -5,7 +5,7 @@ import courier.exception.ContainerCapacityException;
 import courier.model.Document;
 import courier.model.Parcel;
 
-public class Main {
+public class CourierApp {
 
     // Input order: type, capacity, number of items, then ID and weight of each item
     public static void main(String[] args) {
@@ -15,6 +15,9 @@ public class Main {
             int n = Integer.parseInt(args[2]);
             if (n < 1 || n > 50) {
                 throw new IllegalArgumentException("Number of items must be 1 to 50");
+            }
+            if (args.length != 3 + 2 * n) {
+                throw new IllegalArgumentException("Give one ID and weight for each item");
             }
 
             int pos = 3;
